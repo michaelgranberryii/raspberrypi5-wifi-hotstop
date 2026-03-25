@@ -1,0 +1,46 @@
+To connect to a Raspberry Pi 5 in the field without a router, you can configure it as a Wi-Fi Access Point (AP). This allows your MacBook or Linux laptop to connect directly to the Pi's own Wi-Fi network, just like you would connect to a home router. [1, 2] 
+1. Set Up the Raspberry Pi as an Access Point [1, 3] 
+On the Raspberry Pi 5 (running Raspberry Pi OS Bookworm), you can use the built-in nmcli (NetworkManager) tool to create a hotspot. Run these commands on your Pi (via a monitor/keyboard or while connected to your home network first): [1, 4] 
+
+   1. Create the hotspot:
+   
+   sudo nmcli device wifi hotspot ssid <Your_SSID> password <Your_Password>
+   
+   Replace <Your_SSID> and <Your_Password> with your desired network name and password.
+   2. Verify the connection:
+   
+   nmcli connection show
+   
+   3. Set to autostart (optional but recommended for field use):
+   By default, NetworkManager will try to restart this connection on boot if it was the last active one. [1, 3] 
+
+2. Connect from your Laptop
+
+   1. Open Wi-Fi Settings: On your MacBook or Linux laptop, scan for available Wi-Fi networks.
+   2. Select the Pi's SSID: Join the network you just created (<Your_SSID>).
+   3. Find the IP: By default, a Pi-hosted hotspot usually assigns itself the IP address 192.168.4.1. [1, 2, 4] 
+
+3. SSH into the Pi
+Once connected to the Pi's Wi-Fi, open your terminal and run:
+
+ssh <username>@192.168.4.1
+
+Note: Ensure SSH is enabled on your Pi first via sudo raspi-config -> Interface Options -> SSH -> Yes. [5, 6] 
+Alternative Methods
+
+* Smartphone Hotspot: Turn on your phone's "Mobile Hotspot" and configure your Pi to auto-connect to it. Both your laptop and Pi can then connect to your phone's network for SSH access.
+* Ad-Hoc Network: Older methods used "Ad-Hoc" mode, but modern "Access Point" mode (standard Hotspot) is much more stable for Raspberry Pi 5.
+* USB Ethernet (USB Gadget Mode): Since the Pi 5 has a powerful USB-C port, you can sometimes use a direct USB-C to USB-C/A cable for a "wired" network connection if the drone is within reach. [2, 3, 7, 8, 9, 10] 
+
+Would you like the specific nmcli commands to make this hotspot persistent so it starts every time the drone powers up?
+
+[1] [https://www.raspberrypi.com](https://www.raspberrypi.com/tutorials/host-a-hotel-wifi-hotspot/)
+[2] [https://raspberrypi.stackexchange.com](https://raspberrypi.stackexchange.com/questions/74241/how-to-ssh-between-rpi-2-b-and-macbook-without-ethernet-or-existing-network)
+[3] [https://www.reddit.com](https://www.reddit.com/r/raspberry_pi/comments/1pk3fa/how_to_ssh_to_raspberry_pi_without_having_a/)
+[4] [https://forums.raspberrypi.com](https://forums.raspberrypi.com/viewtopic.php?t=357998)
+[5] [https://www.youtube.com](https://www.youtube.com/watch?v=AiHyxkmdwEc)
+[6] [https://raspberrypi-guide.github.io](https://raspberrypi-guide.github.io/networking/connecting-via-ssh)
+[7] [https://www.reddit.com](https://www.reddit.com/r/raspberry_pi/comments/ukdq1n/offline_ssh_connection/)
+[8] [https://dev.to](https://dev.to/nichartley/set-up-a-pi-with-no-router-no-cable-and-no-peripherals-4312)
+[9] [https://forums.raspberrypi.com](https://forums.raspberrypi.com/viewtopic.php?t=242289)
+[10] [https://www.reddit.com](https://www.reddit.com/r/raspberry_pi/comments/ukdq1n/offline_ssh_connection/)
